@@ -1,11 +1,40 @@
-﻿// PrintArgs.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
-//
+﻿// PrintArgs.cpp - выводит аргументы программы
+//                 в стандартный вывод операционной системы
 
+#include <cstdio>
+#include <cstdlib>
 #include <iostream>
+#include <windows.h>
 
-int main()
+using namespace std; 
+
+int main (int nNumbersofArgs, char* pszArgs[])
 {
-    std::cout << "Hello World!\n";
+    // переводим консоль на CP1251 — ту же, что и у строк в программе
+    SetConsoleCP(1251);        // кодировка ввода (работает cin)
+    SetConsoleOutputCP(1251);  // кодировка вывода (работает cout)
+    setlocale(LC_ALL, "Russian");
+
+    // Выводим загаловок
+    cout << "Аргументами программы " << pszArgs[0]
+        << " являются\n";
+
+    // Выводим аргументы программы
+    for (int i = 1; i < nNumbersofArgs; i++)
+    {
+        cout << i << ": " << pszArgs[i] << "\n";
+    }
+
+    // Вот и всё
+    cout << "Вот и всё\n";
+
+    // Ожидание, позволяющее пользователю увидеть результат
+    // работы программы
+    cout << "Нажмите Enter для продолжения... " << endl;
+    cin.ignore(10, '\n');
+    cin.get();
+    return 0;
+
 }
 
 // Запуск программы: CTRL+F5 или меню "Отладка" > "Запуск без отладки"
